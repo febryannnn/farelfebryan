@@ -87,6 +87,124 @@ export const projects: Project[] = [
         },
     },
     {
+        id: "19",
+        featured: false,
+        title: "Drone Fault Analysis using Graph Neural Network",
+        subtitle: "UAV Sensor Fault Diagnosis",
+        desc: "Spatial-temporal GNN pipeline for UAV sensor fault classification, sensor localization, and fault propagation analysis across SIL, HIL, and real flight data.",
+        category: "AI / ML",
+        tags: ["Graph Neural Network", "Conv1D", "Transfer Entropy", "PyTorch", "Fault Diagnosis"],
+        year: "2026",
+        views: "0",
+        image: ["/pipeline-mci.png", "/prep-mci.png"],
+        longDesc: "A spatial-temporal deep learning pipeline for diagnosing sensor faults in drones (UAVs). Flight data from three domains, Software-in-the-Loop (SIL), Hardware-in-the-Loop (HIL), and real flights, is cleaned, merged, and aligned on shared sensor channels. Each flight is resampled to a 10 Hz grid of 150 timesteps, summarized with mean and standard deviation features, and cut into 64-timestep sliding windows for training.\n\nSensor relationships are modeled as a graph built from Maximal Information Coefficient (MIC) dependencies and directed with Transfer Entropy (TE). The resulting spatial-temporal dataset feeds two parallel branches: a Conv1D temporal branch and a GNN spatial branch. Their outputs drive a classification head for sensor fault classification (5-fold cross-validation, 80% train / 20% test) and a reconstruction head that rebuilds node signals, computes per-sensor residuals, localizes the faulty sensor, and interprets how the fault propagates along the TE-directed structure. Models are evaluated with accuracy, F1-score, recall, and precision.",
+        problem: "Drone sensor faults such as GPS failures can cascade into other subsystems and lead to crashes. Most diagnosis methods only classify the fault type, and models trained on simulation data often fail on real flights. A practical system must also pinpoint which sensor is faulty, explain how the fault spreads, and generalize across simulated and real domains.",
+        features: [
+            {
+                title: "Multi-Domain Dataset Preparation",
+                desc: "Merges SIL, HIL, and real flight data with shared channel selection, real-domain active sensor selection, and normalization into one consistent dataset."
+            },
+            {
+                title: "Graph Construction with MIC & Transfer Entropy",
+                desc: "Builds a sensor dependency graph using Maximal Information Coefficient and gives edges a direction using Transfer Entropy to capture causal influence between sensors."
+            },
+            {
+                title: "Spatial-Temporal Dual Branch",
+                desc: "A Conv1D temporal branch and a GNN spatial branch learn signal dynamics and sensor relationships jointly from sliding-window inputs."
+            },
+            {
+                title: "Classification & Reconstruction Heads",
+                desc: "Classifies the fault type, then reconstructs node signals to compute per-sensor residuals, localize the faulty sensor, and interpret fault propagation."
+            },
+        ],
+        techStack: ["Python", "PyTorch", "PyTorch Geometric", "NumPy", "Pandas", "Scikit-Learn", "Google Colab"],
+        architecture: "/pipeline-mci.png",
+        challenges: [
+            "Aligning timestamps and sensor channels across SIL, HIL, and real flights so one model can use all three domains.",
+            "Closing the domain gap between simulated and real flight data.",
+            "Building a stable sensor graph where Transfer Entropy gives meaningful edge directions for propagation analysis.",
+            "Going beyond fault-type classification to localize the faulty sensor and explain how the fault spreads.",
+        ],
+        links: { demo: null, github: null, paper: null },
+    },
+    {
+        id: "20",
+        featured: false,
+        title: "NexWave: Warehouse Order Batching and Picker Routing Platform using Reinforcement Learning (AIC Compfest 18)",
+        subtitle: "Smart Logistics Platform",
+        desc: "Warehouse operations dashboard that groups orders into waves and guides pickers along efficient A* routes. Tagline: Batch smarter, route faster.",
+        category: "AI / ML",
+        tags: ["Next.js", "TypeScript", "Supabase", "A* Algorithm", "Order Batching", "Route Optimization"],
+        year: "2026",
+        views: "0",
+        image: ["/nexwave-1.png", "/nexwave-2.png", "/nexwave-3.png"],
+        longDesc: "NexWave is a web platform for warehouse order picking, built by team Singgasana TC for the Smart Logistics track of AIC Compfest 18. It combines order batching, which groups orders by the proximity of their item locations into waves, with picker routing, which computes efficient pick paths with the A* algorithm.\n\nManagers monitor active and completed waves, shift summaries, and picker progress on an interactive map. Operators are guided step by step through an SVG warehouse map with a pick checklist and animated routes. The frontend uses Supabase for authentication and data, and talks to a separate backend that handles AI-based batching and routing, such as processing pending orders and closing waves.",
+        problem: "Warehouse pickers often walk long, inefficient routes and orders are picked in arrival order, which wastes time and labor. Managers lack a single view that coordinates batching, routing, and live picker progress.",
+        features: [
+            {
+                title: "Order Batching into Waves",
+                desc: "Groups orders by item location proximity so one picker trip covers more items and total walking distance drops."
+            },
+            {
+                title: "A* Picker Routing",
+                desc: "Computes efficient pick paths through the warehouse and shows them as animated routes on an SVG map."
+            },
+            {
+                title: "Manager Dashboard",
+                desc: "Tracks active and completed waves, shift summaries, and live picker progress on an interactive map."
+            },
+            {
+                title: "Operator Guidance & Role-Based Auth",
+                desc: "Step-by-step pick checklist for operators, with email/password or Google sign-in through Supabase Auth and role-based redirects."
+            },
+        ],
+        techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Material UI", "Supabase", "FastAPI", "Modal.com"],
+        challenges: [
+            "Separating order batching from picker routing while keeping both consistent with real warehouse layout constraints.",
+            "Rendering animated A* routes on an SVG warehouse map that stays responsive as pickers progress.",
+            "Coordinating the frontend with an external backend for processing orders and closing waves.",
+        ],
+        links: { demo: null, github: "https://github.com/ahmdlka/nexwave-frontend", paper: null },
+    },
+    {
+        id: "21",
+        featured: false,
+        title: "TCancy: Job and Internship Website App for HMTC ITS Alumni",
+        subtitle: "Career Platform",
+        desc: "Job board where HMTC ITS alumni post internships and jobs, and students and graduates browse and apply, with admin approval and privacy controls.",
+        category: "Web App",
+        tags: ["Next.js", "TypeScript", "Tailwind CSS", "Job Board"],
+        year: "2026",
+        views: "0",
+        image: ["/tcancy-1.png", "/tcancy-2.png", "/tcancy-3.png", "/tcancy-4.png", "/tcancy-5.png", "/tcancy-6.png", "/tcancy-7.png", "/tcancy-8.png", "/tcancy-9.png"],
+        longDesc: "TCancy is a job-finding web app for HMTC ITS students and alumni. Alumni post internships and job openings, and current students and graduates browse, filter, and apply to them. Each vacancy lists its role, requirements, employment type (internship, full-time, contract), work mode (on-site, hybrid, remote), and skill tags.\n\nEvery alumni posting is approved by an admin before it goes live. Applicant privacy is built in: sensitive data such as the NIK and ID card is visible only to the owner of the vacancy the applicant applied to, and applicants can withdraw an application before a final decision. My part covered the frontend, including a redesign with a grayscale-only visual system and the Plus Jakarta Sans typeface.",
+        problem: "Informatics students and graduates often find their first job or internship through scattered chat groups and social media, while alumni have no structured way to offer roles to the next cohort. Handling applicant identity data in such channels also raises privacy concerns.",
+        features: [
+            {
+                title: "Vacancy Browsing & Filtering",
+                desc: "Browse openings with filters for employment type, work mode, and skill tags."
+            },
+            {
+                title: "Alumni Posting with Admin Approval",
+                desc: "Alumni publish internships and jobs, and each post goes through admin approval before becoming visible."
+            },
+            {
+                title: "Applicant Privacy Controls",
+                desc: "NIK and ID card are visible only to the owner of the vacancy applied to, and applicants can withdraw before a final decision."
+            },
+            {
+                title: "Role-Based Access",
+                desc: "Separate flows for students, alumni posters, and admins with account registration and sign-in."
+            },
+        ],
+        techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
+        challenges: [
+            "Redesigning the frontend into a consistent grayscale visual system, page by page, without losing clarity.",
+            "Protecting sensitive applicant data so only the relevant vacancy owner can see it.",
+        ],
+        links: { demo: "https://tcancy.app/", github: null, paper: null },
+    },
+    {
         id: "05",
         featured: false,
         title: "Pothole Segmentation using SegFormer-b2 (ARA ITS Data Science)",

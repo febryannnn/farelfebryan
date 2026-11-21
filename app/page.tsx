@@ -127,7 +127,7 @@ const services = [
     desc: "Data cleaning, exploratory analysis, and visualization to extract meaningful insights and support data-driven decision making."
   },
   {
-    title: "Web Development",
+    title: "Software Development",
     desc: "Developing responsive and efficient web applications using modern frameworks with clean architecture and scalable backend systems."
   },
 ];

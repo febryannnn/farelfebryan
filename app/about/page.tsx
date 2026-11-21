@@ -8,14 +8,20 @@ const gm = { fontFamily: "var(--font-geist-mono), monospace" } as const;
 const gs = { fontFamily: "var(--font-script), cursive" } as const;
 
 const experience = [
-    { role: "Data Structure Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026 — Present", current: true },
-    { role: "KCV Lab Administrator", company: "ITS", location: "Surabaya", period: "2026 — Present", current: true },
-    { role: "Staff External Affairs", company: "HMTC", location: "Surabaya", period: "2026 — Present", current: true },
-    { role: "Numerical Computing Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026 — Present", current: true },
-    { role: "Database Administrator SPMB Jawa Timur 2026", company: "Dinas Pendidikan Provinsi", location: "Surabaya, Jawa Timur", period: "2026 — Present", current: true },
-    { role: "Digital Marketing Staff", company: "PT. Wahana Supra Sinergi", location: "Remote Work", period: "2025 — Present", current: true },
-    { role: "PKT Lab Research Assistant", company: "ITS", location: "Surabaya", period: "2026", current: false },
-    { role: "Linear Algebra Teaching Assistant", company: "ITS", location: "Surabaya", period: "2025", current: false },
+    // { role: "Data Structure Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: false },
+    // { role: "Linear Algebra Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: true },
+    // { role: "Machine Learning Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: true },
+    { role: "Intelligent Information Management Laboratory ML Engineer", company: "IIM Laboratory", location: "Surabaya", period: "2026", current: true },
+    { role: "Applied Modelling and Computation Research Assistant", company: "AMC Laboratory", location: "Surabaya", period: "2026", current: true },
+    { role: "Machine Learning Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: true },
+    { role: "Linear Algebra Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: true },
+    { role: "Intelligent Computing and Vision Lab Assistant", company: "KCV Laboratory", location: "Surabaya", period: "2026", current: true },
+    { role: "Staff External Affairs", company: "HMTC", location: "Surabaya", period: "2026", current: true },
+    { role: "Numerical Computing Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: false },
+    { role: "Data Structure Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: false },
+    { role: "Database Administrator SPMB Jawa Timur 2026", company: "Dinas Pendidikan Provinsi", location: "Surabaya, Jawa Timur", period: "2026", current: false },
+    { role: "Digital Marketing Staff", company: "PT. Wahana Supra Sinergi", location: "Remote Work", period: "2025", current: false },
+    // { role: "Linear Algebra Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: true },
 
 
 ];
