@@ -1,7 +1,7 @@
 // app/projects/[id]/page.tsx
 import { projects, getProjectById, getGallery } from "@/lib/projects";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Github, ExternalLink, Eye } from "lucide-react";
+import { ArrowLeft, Github, ExternalLink, Eye, FileText } from "lucide-react";
 import Link from "next/link";
 import ProjectCarousel from "./ProjectCarousel";
 import ProjectDetailAnimations from "./ProjectDetailAnimations";
@@ -10,8 +10,8 @@ export function generateStaticParams() {
     return projects.map(p => ({ id: p.id }));
 }
 
-const g = { fontFamily: "var(--font-geist), sans-serif" } as const;
-const gm = { fontFamily: "var(--font-geist-mono), monospace" } as const;
+const g = { fontFamily: "var(--font-jakarta), sans-serif" } as const;
+const gm = { fontFamily: "var(--font-jakarta), sans-serif" } as const;
 
 export default async function ProjectDetailPage({
     params,
@@ -75,10 +75,10 @@ export default async function ProjectDetailPage({
                 <div className="flex flex-wrap gap-2 mb-6">
                     {project.tags.map((t, i) => {
                         const colors = [
-                            { bg: "rgba(34,197,94,0.12)", border: "rgba(34,197,94,0.25)", text: "#4ade80" },
-                            { bg: "rgba(234,179,8,0.12)", border: "rgba(234,179,8,0.25)", text: "#facc15" },
-                            { bg: "rgba(59,130,246,0.12)", border: "rgba(59,130,246,0.25)", text: "#60a5fa" },
-                            { bg: "rgba(168,85,247,0.12)", border: "rgba(168,85,247,0.25)", text: "#c084fc" },
+                            { bg: "rgba(255,255,255,0.12)", border: "rgba(255,255,255,0.25)", text: "#e5e5e5" },
+                            { bg: "rgba(255,255,255,0.12)", border: "rgba(255,255,255,0.25)", text: "#c4c4c4" },
+                            { bg: "rgba(255,255,255,0.12)", border: "rgba(255,255,255,0.25)", text: "#a3a3a3" },
+                            { bg: "rgba(255,255,255,0.12)", border: "rgba(255,255,255,0.25)", text: "#8a8a8a" },
                         ];
                         const c = colors[i % colors.length];
                         return (
@@ -108,7 +108,7 @@ export default async function ProjectDetailPage({
             {project.problem && (
                 <Section title="Problem Statement">
                     <div className="p-5 rounded-xl"
-                        style={{ backgroundColor: "rgba(239,68,68,0.04)", border: "1px solid rgba(239,68,68,0.1)" }}>
+                        style={{ backgroundColor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)" }}>
                         <p className="leading-relaxed" style={{ ...g, color: "rgba(255,255,255,0.45)", fontSize: "0.938rem" }}>
                             {project.problem}
                         </p>
@@ -121,7 +121,7 @@ export default async function ProjectDetailPage({
                 <Section title="Key Features">
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
                         {project.features.map((f, i) => {
-                            const accents = ["#4ade80", "#facc15", "#60a5fa", "#c084fc"];
+                            const accents = ["#e5e5e5", "#c4c4c4", "#a3a3a3", "#8a8a8a"];
                             const accent = accents[i % accents.length];
                             return (
                                 <div key={i} className="feature-card p-5 rounded-xl relative overflow-hidden"
@@ -185,8 +185,8 @@ export default async function ProjectDetailPage({
                                         <tr key={i} className="result-row" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
                                             <td className="py-3.5 pr-8 text-white/70" style={gm}>{r.metric}</td>
                                             <td className="py-3.5 pr-8 text-white/40" style={gm}>{r.baseline.toFixed(4)}</td>
-                                            <td className="py-3.5 pr-8 font-medium" style={{ ...gm, color: "#4ade80" }}>{r.best.toFixed(4)}</td>
-                                            <td className="py-3.5 pr-8" style={{ ...gm, color: isPositive ? "#4ade80" : "#f87171" }}>
+                                            <td className="py-3.5 pr-8 font-medium" style={{ ...gm, color: "#e5e5e5" }}>{r.best.toFixed(4)}</td>
+                                            <td className="py-3.5 pr-8" style={{ ...gm, color: isPositive ? "#e5e5e5" : "#a3a3a3" }}>
                                                 {isPositive ? "+" : ""}{deltaPercent}%
                                             </td>
                                             <td className="py-3.5 text-white/40" style={gm}>{r.experiment}</td>
@@ -207,7 +207,7 @@ export default async function ProjectDetailPage({
                             <div key={i} className="challenge-item flex gap-4 items-start p-4 rounded-xl"
                                 style={{ backgroundColor: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)" }}>
                                 <span className="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center shrink-0 text-[11px] font-medium"
-                                    style={{ ...gm, backgroundColor: "rgba(234,179,8,0.1)", color: "#facc15", border: "1px solid rgba(234,179,8,0.2)" }}>
+                                    style={{ ...gm, backgroundColor: "rgba(255,255,255,0.1)", color: "#c4c4c4", border: "1px solid rgba(255,255,255,0.2)" }}>
                                     {i + 1}
                                 </span>
                                 <p className="text-sm leading-relaxed" style={{ ...g, color: "rgba(255,255,255,0.4)" }}>{c}</p>
@@ -219,7 +219,7 @@ export default async function ProjectDetailPage({
 
             {/* ── Actions / Links ── */}
             <div className="px-8 md:px-16 lg:px-24 py-12" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                     {project.links?.demo ? (
                         <a href={project.links.demo} target="_blank" rel="noopener noreferrer"
                             className="action-btn flex items-center gap-2 px-5 py-2.5 text-sm text-white rounded-xl transition-all hover:bg-white/15"
@@ -233,6 +233,20 @@ export default async function ProjectDetailPage({
                             <ExternalLink className="w-3.5 h-3.5" /> Demo Not Available
                         </button>
                     )}
+                    {project.links?.paper && project.links.paper !== project.links.demo && (
+                        <a href={project.links.paper} target="_blank" rel="noopener noreferrer"
+                            className="action-btn flex items-center gap-2 px-4 py-2.5 text-sm rounded-xl transition-all hover:bg-white/8"
+                            style={{ ...g, border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.45)" }}>
+                            <FileText className="w-3.5 h-3.5" /> Read Paper
+                        </a>
+                    )}
+                    {project.writeups?.map(w => (
+                        <a key={w.href} href={w.href} target="_blank" rel="noopener noreferrer"
+                            className="action-btn flex items-center gap-2 px-4 py-2.5 text-sm rounded-xl transition-all hover:bg-white/8"
+                            style={{ ...g, border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.45)" }}>
+                            <FileText className="w-3.5 h-3.5" /> {w.label}
+                        </a>
+                    ))}
                     {project.links?.github ? (
                         <a href={project.links.github} target="_blank" rel="noopener noreferrer"
                             className="action-btn flex items-center gap-2 px-4 py-2.5 text-sm rounded-xl transition-all hover:bg-white/8"
@@ -251,7 +265,7 @@ export default async function ProjectDetailPage({
 
             <footer className="px-8 md:px-16 lg:px-24 py-6" style={{ borderTop: "1px solid rgba(255,255,255,0.04)" }}>
                 <p style={{ ...gm, fontSize: "11px", color: "rgba(255,255,255,0.15)" }}>
-                    © 2024 Farel Febryan · Made with precision ✦
+                    © 2024 Farel Febryan
                 </p>
             </footer>
 
@@ -336,7 +350,7 @@ export default async function ProjectDetailPage({
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-    const g = { fontFamily: "var(--font-geist), sans-serif" } as const;
+    const g = { fontFamily: "var(--font-jakarta), sans-serif" } as const;
     return (
         <div className="reveal px-8 md:px-16 lg:px-24 py-10" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
             <h2 className="text-white text-xl font-semibold mb-6" style={g}>{title}</h2>

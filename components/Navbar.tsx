@@ -11,7 +11,7 @@ const links = [
     { href: "/about", label: "About" },
 ];
 
-const g = { fontFamily: "var(--font-geist), sans-serif" } as const;
+const g = { fontFamily: "var(--font-jakarta), sans-serif" } as const;
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -22,7 +22,7 @@ export default function Navbar() {
             <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-center px-8 pt-6">
                 {/* Desktop */}
                 <div
-                    className="hidden md:flex items-center gap-1 px-2 py-1.5 rounded-2xl"
+                    className="hidden md:flex items-center gap-1 px-2 py-1.5 rounded-2xl outline outline-1 outline-offset-4 outline-white/10"
                     style={{
                         backgroundColor: "rgba(255,255,255,0.05)",
                         border: "1px solid rgba(255,255,255,0.1)",
@@ -60,7 +60,7 @@ export default function Navbar() {
 
                 {/* Mobile */}
                 <div
-                    className="flex md:hidden items-center gap-2 px-2 py-1.5 rounded-2xl w-full max-w-sm justify-between"
+                    className="flex md:hidden items-center gap-2 px-2 py-1.5 rounded-2xl w-full max-w-sm justify-between outline outline-1 outline-offset-4 outline-white/10"
                     style={{
                         backgroundColor: "rgba(255,255,255,0.05)",
                         border: "1px solid rgba(255,255,255,0.1)",

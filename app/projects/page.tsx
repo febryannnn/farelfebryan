@@ -1,56 +1,19 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Eye, ExternalLink, Github, X, ArrowRight } from "lucide-react";
+import { Eye, Github, X, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, LayoutGroup } from "motion/react";
-import Stack from '@/components/Stack';
 import Link from "next/link";
-import { projects as projectsData, getThumb, getGallery } from "@/lib/projects";
+import { projects as projectsData, getThumb, getGroup, groups, sideTracks, getSideTrack } from "@/lib/projects";
+import ProjectArt from "@/components/ProjectArt";
 
-const g = { fontFamily: "var(--font-geist), sans-serif" } as const;
-const gm = { fontFamily: "var(--font-geist-mono), monospace" } as const;
+const g = { fontFamily: "var(--font-jakarta), sans-serif" } as const;
+const gm = { fontFamily: "var(--font-jakarta), sans-serif" } as const;
 
-const images = ["/dermadiff-3.png", "/dermadiff-6.png", "/dermadiff-2.png", "/dermadiff-5.png", "/dermadiff-4.png", "/dermadiff-1.png"];
 
 type Cat = "All" | "Web App" | "AI / ML";
 const filters: Cat[] = ["All", "Web App", "AI / ML"];
 type Project = (typeof projectsData)[number];
-
-/* ─── Magnetic button wrapper ─── */
-function MagneticButton({ children, className, style, onClick }: {
-    children: React.ReactNode;
-    className?: string;
-    style?: React.CSSProperties;
-    onClick?: () => void;
-}) {
-    const ref = useRef<HTMLDivElement>(null);
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-    const sx = useSpring(x, { stiffness: 200, damping: 20 });
-    const sy = useSpring(y, { stiffness: 200, damping: 20 });
-
-    const handleMove = (e: React.MouseEvent) => {
-        const el = ref.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        x.set((e.clientX - cx) * 0.35);
-        y.set((e.clientY - cy) * 0.35);
-    };
-    const handleLeave = () => { x.set(0); y.set(0); };
-
-    return (
-        <motion.div
-            ref={ref}
-            style={{ x: sx, y: sy, display: "inline-block" }}
-            onMouseMove={handleMove}
-            onMouseLeave={handleLeave}
-        >
-            <div className={className} style={style} onClick={onClick}>{children}</div>
-        </motion.div>
-    );
-}
 
 /* ─── Stagger container variants ─── */
 const container = {
@@ -96,16 +59,16 @@ function ProjectRow({ p, onClick, index }: { p: Project; onClick: () => void; in
             }}
             whileHover={{ backgroundColor: "rgba(255,255,255,0.025)" }}
             transition={{ backgroundColor: { duration: 0.2 } }}
-            className="py-8 flex items-start justify-between gap-6 group cursor-pointer rounded-xl px-4 -mx-4"
+            className="py-8 flex flex-col-reverse md:flex-row md:items-start md:justify-between gap-4 md:gap-6 group cursor-pointer rounded-xl px-4 -mx-4"
         >
             <div className="flex-1 min-w-0">
                 <p className="text-xs mb-2" style={{ ...gm, color: "rgba(255,255,255,0.22)" }}>{p.year}</p>
-                <h2 className="font-semibold text-white text-xl mb-1.5 group-hover:text-white/80 transition-colors" style={g}>
+                <h3 className="font-semibold text-white text-xl mb-1.5 group-hover:text-white/80 transition-colors" style={g}>
                     {p.title}
-                </h2>
+                </h3>
                 <p className="text-sm mb-3" style={{ ...g, color: "rgba(255,255,255,0.38)" }}>{p.desc}</p>
-                <div className="flex items-center gap-4">
-                    <span className="flex items-center gap-1 text-xs" style={{ ...gm, color: "rgba(255,255,255,0.22)" }}>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <span className="flex items-center gap-1 text-xs whitespace-nowrap" style={{ ...gm, color: "rgba(255,255,255,0.22)" }}>
                         <Eye className="w-3 h-3" /> {p.views} views
                     </span>
                     {p.tags.slice(0, 2).map(t => (
@@ -122,42 +85,71 @@ function ProjectRow({ p, onClick, index }: { p: Project; onClick: () => void; in
                 </div>
             </div>
             <motion.div
-                className="w-32 h-20 md:w-48 md:h-28 rounded-xl shrink-0 overflow-hidden"
+                className="w-full aspect-[20/9] md:aspect-auto md:w-48 md:h-28 rounded-xl shrink-0 overflow-hidden"
                 style={{ backgroundColor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", translateZ: 12 }}
                 whileHover={{ scale: 1.04, borderColor: "rgba(255,255,255,0.18)" }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
             >
-                {p.image ? (
-                    <img src={getThumb(p)} alt={p.title} className="w-full h-full object-cover" />
-                ) : (
-                    <span className="text-xs opacity-30">{p.id}</span>
-                )}
+                <ProjectArt id={p.id} className="w-full h-full" />
             </motion.div>
         </motion.article>
     );
 }
 
+/* ─── Card with an illustrated thumbnail ─── */
+function ArtCard({ art, title, desc, meta, index, onClick }: { art: string; title: string; desc: string; meta: string; index: number; onClick: () => void }) {
+    return (
+        <motion.article
+            variants={item}
+            role="button"
+            tabIndex={0}
+            onClick={onClick}
+            onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } }}
+            whileHover={{ y: -4 }}
+            className="group cursor-pointer flex flex-col h-full overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a] transition-colors hover:border-[#5b82ff]/70"
+        >
+            <div className="px-5 pt-5 pb-4">
+                <h3 className="flex gap-3 font-semibold text-white text-base mb-2" style={g}>
+                    <span className="text-[#7d9bff] tabular-nums">/{String(index + 1).padStart(2, "0")}</span>
+                    <span className="line-clamp-3">{title}</span>
+                </h3>
+                <p className="text-sm line-clamp-3" style={{ ...g, color: "rgba(255,255,255,0.4)" }}>{desc}</p>
+                <p className="mt-2 text-[11px]" style={{ ...gm, color: "rgba(255,255,255,0.25)" }}>{meta}</p>
+            </div>
+            <ProjectArt id={art} className="mt-auto block w-full aspect-[20/9] border-t border-white/10" />
+        </motion.article>
+    );
+}
+
+const projectMeta = (p: Project) => `${p.year} · ${p.tags.slice(0, 2).join(" · ")}`;
+
+const trackInfo: Record<(typeof sideTracks)[number], { art: string; desc: string }> = {
+    "Software": { art: "software", desc: "Web apps and frontends: job board, property, canteen and fashion sites." },
+    "Data / AI": { art: "data", desc: "Machine learning, NLP, optimization and data pipeline experiments." },
+};
+
 export default function ProjectsPage() {
     const [active, setActive] = useState<Cat>("All");
     const [selected, setSelected] = useState<Project | null>(null);
 
+    const [gallery, setGallery] = useState<(typeof sideTracks)[number] | null>(null);
+
     const close = useCallback(() => setSelected(null), []);
 
     useEffect(() => {
-        if (!selected) return;
-        const handler = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+        if (!selected && !gallery) return;
+        // Escape closes the project first, then the gallery behind it
+        const handler = (e: KeyboardEvent) => { if (e.key !== "Escape") return; if (selected) close(); else setGallery(null); };
         document.addEventListener("keydown", handler);
         return () => document.removeEventListener("keydown", handler);
-    }, [selected, close]);
+    }, [selected, gallery, close]);
 
     useEffect(() => {
-        document.body.style.overflow = selected ? "hidden" : "";
+        document.body.style.overflow = selected || gallery ? "hidden" : "";
         return () => { document.body.style.overflow = ""; };
-    }, [selected]);
+    }, [selected, gallery]);
 
     const filtered = active === "All" ? projectsData : projectsData.filter(p => p.category === active);
-    const featured = filtered.find(p => p.featured);
-    const rest = filtered.filter(p => !p.featured);
 
     /* ambient cursor glow */
     const cursorX = useMotionValue(0);
@@ -241,136 +233,55 @@ export default function ProjectsPage() {
                 </motion.div>
             </motion.section>
 
-            {/* Featured */}
-            <AnimatePresence mode="wait">
-                {featured && (
-                    <motion.section
-                        key={featured.id}
-                        className="grid grid-cols-1 lg:grid-cols-2"
-                        style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", minHeight: 480, position: "relative", zIndex: 1 }}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -12 }}
-                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
-                        onClick={() => setSelected(featured)}
-                    >
-                        {/* Left info */}
-                        <motion.div
-                            className="px-8 md:px-16 lg:px-24 py-14 flex flex-col justify-center cursor-pointer"
-                            style={{ borderRight: "1px solid rgba(255,255,255,0.06)" }}
-                            variants={container}
-                            initial="hidden"
-                            animate="show"
-                        >
-                            <motion.div variants={item} className="flex items-center gap-3 mb-4">
-                                <p className="text-[11px]" style={{ ...gm, color: "rgba(255,255,255,0.2)" }}>{featured.id}</p>
-                                <motion.span
-                                    className="px-2.5 py-0.5 rounded-md text-[11px]"
-                                    style={{ ...gm, backgroundColor: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.3)" }}
-                                    animate={{ opacity: [0.5, 1, 0.5] }}
-                                    transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-                                >
-                                    Featured
-                                </motion.span>
-                            </motion.div>
+            {groups.map(group => {
+                const inGroup = filtered.filter(p => getGroup(p) === group);
+                if (inGroup.length === 0) return null;
 
-                            <motion.h2 variants={item} className="text-white mb-1" style={{ ...g, fontSize: "clamp(1.4rem,2.5vw,2.2rem)", lineHeight: 1.1 }}>
-                                <span className="font-bold">DermaDiff:</span>{" "}
-                                <span className="font-normal">
-                                    Improving Skin Lesion Classification of Rare Classes via Targeted Synthetic Augmentation with Latent Diffusion and Vision Foundation Models
-                                </span>
-                            </motion.h2>
+                return (
+                    <div key={group} style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", position: "relative", zIndex: 1 }}>
+                        <h2 className="px-8 md:px-16 lg:px-24 pt-14 pb-6 font-bold text-white text-2xl md:text-3xl" style={g}>
+                            {group}
+                        </h2>
 
-                            <motion.p variants={item} className="text-xs tracking-widest uppercase mb-5" style={{ ...gm, color: "rgba(255,255,255,0.25)" }}>
-                                {featured.subtitle}
-                            </motion.p>
-
-                            <motion.p variants={item} className="text-sm leading-relaxed mb-7" style={{ ...g, color: "rgba(255,255,255,0.4)" }}>
-                                {featured.desc}
-                            </motion.p>
-
-                            <motion.div variants={item} className="flex flex-wrap gap-2 mb-8">
-                                {featured.tags.map((t, i) => (
-                                    <motion.span
-                                        key={t}
-                                        className="px-2.5 py-1 rounded-md text-[11px]"
-                                        style={{ ...gm, backgroundColor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.3)" }}
-                                        initial={{ opacity: 0, scale: 0.85 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        transition={{ delay: 0.35 + i * 0.05, duration: 0.3, ease: "backOut" }}
-                                        whileHover={{ scale: 1.1, color: "rgba(255,255,255,0.7)", borderColor: "rgba(255,255,255,0.2)" }}
-                                    >
-                                        {t}
-                                    </motion.span>
-                                ))}
-                            </motion.div>
-
-                            <motion.div variants={item} className="flex items-center gap-3 mb-5">
-                                <MagneticButton
-                                    className="flex items-center gap-2 px-4 py-2 text-sm text-white rounded-xl cursor-pointer"
-                                    style={{ ...g, backgroundColor: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)" }}
-                                >
-                                    <ExternalLink className="w-3.5 h-3.5" /> Already Deployed
-                                </MagneticButton>
-                                <MagneticButton
-                                    className="flex items-center gap-2 px-4 py-2 text-sm rounded-xl cursor-pointer"
-                                    style={{ ...g, border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.45)" }}
-                                >
-                                    <Github className="w-3.5 h-3.5" /> Dermadiff GitHub
-                                </MagneticButton>
-                            </motion.div>
-
-                            <motion.div variants={item} className="flex items-center gap-1.5 text-xs" style={{ ...gm, color: "rgba(255,255,255,0.22)" }}>
-                                <Eye className="w-3.5 h-3.5" /> {featured.views} views
-                            </motion.div>
-                        </motion.div>
-
-                        {/* Right: Stack */}
-                        <motion.div
-                            className="flex items-center justify-center"
-                            style={{ padding: "3.5rem", backgroundColor: "rgba(255,255,255,0.01)" }}
-                            initial={{ opacity: 0, x: 40 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
-                        >
-                            <div style={{ width: "100%", maxWidth: 460, aspectRatio: "4/3", position: "relative" }}>
-                                <Stack
-                                    randomRotation={false}
-                                    sensitivity={200}
-                                    sendToBackOnClick={true}
-                                    cards={images.map((src, i) => (
-                                        <div key={i} style={{ width: "100%", height: "100%", borderRadius: "16px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)", background: "#111" }}>
-                                            <img src={src} alt={`preview-${i}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                                        </div>
+                        {group === "Side Projects" ? (
+                            <motion.section key={active} className="px-8 md:px-16 lg:px-24 pb-14 grid gap-6 md:grid-cols-2" variants={container} initial="hidden" animate="show">
+                                {sideTracks
+                                    .map(track => ({ track, list: inGroup.filter(p => getSideTrack(p) === track) }))
+                                    .filter(t => t.list.length > 0)
+                                    .map(({ track, list }, i) => (
+                                        <ArtCard key={track} art={trackInfo[track].art} title={track} desc={trackInfo[track].desc}
+                                            meta={`${list.length} ${list.length === 1 ? "project" : "projects"} · Open gallery`}
+                                            index={i} onClick={() => setGallery(track)} />
                                     ))}
-                                    autoplay={false}
-                                    autoplayDelay={3000}
-                                    pauseOnHover={true}
-                                />
-                            </div>
-                        </motion.div>
-                    </motion.section>
-                )}
-            </AnimatePresence>
-
-            {/* Project list */}
-            <section className="px-8 md:px-16 lg:px-24 py-14" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)", position: "relative", zIndex: 1 }}>
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={active}
-                        className="flex flex-col divide-y"
-                        style={{ borderColor: "rgba(255,255,255,0.06)" }}
-                        variants={container}
-                        initial="hidden"
-                        animate="show"
-                        exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                    >
-                        {rest.map((p, i) => (
-                            <ProjectRow key={p.id} p={p} onClick={() => setSelected(p)} index={i} />
-                        ))}
-                    </motion.div>
-                </AnimatePresence>
-            </section>
+                            </motion.section>
+                        ) : group === "Professional Projects" ? (
+                            <motion.section key={active} className="px-8 md:px-16 lg:px-24 pb-14 grid gap-6 lg:grid-cols-3" variants={container} initial="hidden" animate="show">
+                                {inGroup.map((p, i) => (
+                                    <ArtCard key={p.id} art={p.id} title={p.title} desc={p.desc} meta={projectMeta(p)} index={i} onClick={() => setSelected(p)} />
+                                ))}
+                            </motion.section>
+                        ) : (
+                            <section className="px-8 md:px-16 lg:px-24 py-6">
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={active}
+                                        className="flex flex-col divide-y"
+                                        style={{ borderColor: "rgba(255,255,255,0.06)" }}
+                                        variants={container}
+                                        initial="hidden"
+                                        animate="show"
+                                        exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                                    >
+                                        {inGroup.map((p, i) => (
+                                            <ProjectRow key={p.id} p={p} onClick={() => setSelected(p)} index={i} />
+                                        ))}
+                                    </motion.div>
+                                </AnimatePresence>
+                            </section>
+                        )}
+                    </div>
+                );
+            })}
 
             <motion.footer
                 className="px-8 md:px-16 lg:px-24 py-6 flex flex-col sm:flex-row items-center justify-between gap-2"
@@ -379,8 +290,40 @@ export default function ProjectsPage() {
                 transition={{ delay: 0.8, duration: 0.6 }}
             >
                 <p style={{ ...gm, fontSize: "11px", color: "rgba(255,255,255,0.18)" }}>© 2024 Farel Febryan · {projectsData.length} projects</p>
-                <p style={{ ...gm, fontSize: "11px", color: "rgba(255,255,255,0.18)" }}>Made with precision ✦</p>
+                <p style={{ ...gm, fontSize: "11px", color: "rgba(255,255,255,0.18)" }}>Surabaya, Indonesia</p>
             </motion.footer>
+
+            {/* ── Side project gallery ── */}
+            <AnimatePresence>
+                {gallery && (
+                    <motion.div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={`${gallery} projects`}
+                        className="fixed inset-0 overflow-y-auto"
+                        style={{ zIndex: 9000, backgroundColor: "rgba(0,0,0,0.88)", backdropFilter: "blur(8px)" }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        onClick={() => setGallery(null)}
+                    >
+                        <div className="max-w-6xl mx-auto px-5 py-10" onClick={e => e.stopPropagation()}>
+                            <div className="flex items-center justify-between mb-6">
+                                <h2 className="font-bold text-white text-2xl" style={g}>{gallery}</h2>
+                                <button onClick={() => setGallery(null)} aria-label="Close gallery" className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 cursor-pointer">
+                                    <X className="w-4 h-4 text-white/70" />
+                                </button>
+                            </div>
+                            <motion.div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" variants={container} initial="hidden" animate="show">
+                                {filtered.filter(p => getGroup(p) === "Side Projects" && getSideTrack(p) === gallery).map((p, i) => (
+                                    <ArtCard key={p.id} art={p.id} title={p.title} desc={p.desc} meta={projectMeta(p)} index={i} onClick={() => setSelected(p)} />
+                                ))}
+                            </motion.div>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
 
             {/* ── Modal ── */}
             <AnimatePresence>
@@ -486,9 +429,9 @@ export default function ProjectsPage() {
                                 <motion.div variants={item} className="flex flex-wrap gap-2 mb-6">
                                     {selected.tags.map((t, i) => {
                                         const colors = [
-                                            { bg: "rgba(34,197,94,0.12)", border: "rgba(34,197,94,0.25)", text: "#4ade80" },
-                                            { bg: "rgba(234,179,8,0.12)", border: "rgba(234,179,8,0.25)", text: "#facc15" },
-                                            { bg: "rgba(59,130,246,0.12)", border: "rgba(59,130,246,0.25)", text: "#60a5fa" },
+                                            { bg: "rgba(255,255,255,0.12)", border: "rgba(255,255,255,0.25)", text: "#e5e5e5" },
+                                            { bg: "rgba(255,255,255,0.12)", border: "rgba(255,255,255,0.25)", text: "#c4c4c4" },
+                                            { bg: "rgba(255,255,255,0.12)", border: "rgba(255,255,255,0.25)", text: "#a3a3a3" },
                                         ];
                                         const c = colors[i % 3];
                                         return (

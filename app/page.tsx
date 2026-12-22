@@ -7,9 +7,10 @@ import ProfileCard from '@/components/ProfileCard';
 // import '@/components/ProfileCard.css';
 import { FaCode } from "react-icons/fa";
 import LiquidEther from '@/components/LiquidEther';
+import SurabayaNight from '@/components/SurabayaNight';
 
-const g = { fontFamily: "var(--font-geist), sans-serif" } as const;
-const gm = { fontFamily: "var(--font-geist-mono), monospace" } as const;
+const g = { fontFamily: "var(--font-jakarta), sans-serif" } as const;
+const gm = { fontFamily: "var(--font-jakarta), sans-serif" } as const;
 
 /* ─── Cursor glow ─── */
 function CursorGlow() {
@@ -27,7 +28,7 @@ function CursorGlow() {
     <div ref={ref} className="pointer-events-none fixed z-0 hidden md:block"
       style={{
         width: 500, height: 500, borderRadius: "50%", transform: "translate(-50%,-50%)",
-        background: "radial-gradient(circle, rgba(255,255,255,0.028) 0%, transparent 70%)",
+        background: "radial-gradient(circle, rgba(91,130,255,0.09) 0%, transparent 70%)",
         transition: "left 0.12s ease, top 0.12s ease"
       }} />
   );
@@ -81,7 +82,7 @@ function Typewriter({ texts }: { texts: string[] }) {
   return (
     <span>
       {displayed}
-      <span className="inline-block w-0.5 h-[1em] bg-white align-middle ml-0.5"
+      <span className="inline-block w-0.5 h-[1em] bg-[#7d9bff] align-middle ml-0.5"
         style={{ animation: "blink 1s step-end infinite" }} />
     </span>
   );
@@ -101,8 +102,8 @@ function MagneticBtn({ children, href, primary }: { children: React.ReactNode; h
       style={{
         ...g, transform: `translate(${pos.x}px,${pos.y}px)`,
         transition: "transform 0.2s ease, background-color 0.2s, border-color 0.2s",
-        backgroundColor: primary ? "rgba(255,255,255,0.1)" : "transparent",
-        border: `1px solid ${primary ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.08)"}`,
+        backgroundColor: primary ? "rgba(91,130,255,0.22)" : "transparent",
+        border: `1px solid ${primary ? "rgba(91,130,255,0.7)" : "rgba(91,130,255,0.25)"}`,
         color: primary ? "#fff" : "rgba(255,255,255,0.45)",
         backdropFilter: "blur(8px)",
         whiteSpace: "nowrap",
@@ -149,7 +150,7 @@ export default function HomePage() {
           flex-direction: column;
           align-items: center;
           gap: 2rem;
-          padding: 5rem 1.5rem 3rem;
+          padding: 8.5rem 1.5rem 3rem;
           text-align: center;
         }
 
@@ -191,31 +192,8 @@ export default function HomePage() {
         @media (min-width: 1024px) {
           .hero-text {
             max-width: 520px;
-            margin-left: 5rem;
-          }
-        }
-
-        /* Badge centering on mobile */
-        .hero-badge {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.625rem;
-          padding: 0.5rem 1rem;
-          border-radius: 999px;
-          font-size: 0.75rem;
-          margin-bottom: 1.75rem;
-          background-color: rgba(255,255,255,0.07);
-          border: 1px solid rgba(255,255,255,0.13);
-          backdrop-filter: blur(16px);
-          color: rgba(255,255,255,0.65);
-          animation: fadeUp 0.6s ease both;
-          flex-wrap: wrap;
-          justify-content: center;
-        }
-        @media (min-width: 768px) {
-          .hero-badge {
-            flex-wrap: nowrap;
-            justify-content: flex-start;
+            flex-shrink: 1;
+            margin-left: clamp(0px, calc((100vw - 1280px) / 2), 5rem);
           }
         }
 
@@ -256,7 +234,7 @@ export default function HomePage() {
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 5rem;
+            margin-right: clamp(0px, calc((100vw - 1280px) / 2), 5rem);
           }
         }
 
@@ -300,7 +278,7 @@ export default function HomePage() {
           {/* LiquidEther background */}
           <div aria-hidden style={{ position: "absolute", inset: 0, zIndex: 0 }}>
             <LiquidEther
-              colors={['#ffffff', '#cccccc', '#888888']}
+              colors={['#2f4fd0', '#7d9bff', '#d5ddf5']}
               mouseForce={20}
               cursorSize={100}
               isViscous
@@ -331,17 +309,6 @@ export default function HomePage() {
             {/* Left: text */}
             <div className="hero-text">
 
-              {/* Badge */}
-              <div className="hero-badge" style={g}>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" style={{ boxShadow: "0 0 6px #4ade80" }} />
-                Creating Experiences at{" "}
-                <span style={{ color: "#ededed", textDecoration: "underline", textUnderlineOffset: 3 }}>
-                  Informatics Engineering
-                </span>
-                {/* <span className="w-5 h-5 rounded flex items-center justify-center text-xs flex-shrink-0"
-                  style={{ backgroundColor: "rgba(255,255,255,0.12)" }}>✦</span> */}
-              </div>
-
               {/* Headline */}
               <h1
                 className="font-bold text-white leading-[1.05] mb-6"
@@ -352,8 +319,8 @@ export default function HomePage() {
                 }}
               >
                 I&apos;m Farel Febryan<br />
-                <span style={{ color: "rgba(255,255,255,0.55)" }}>
-                  <Typewriter texts={["C28.", "a learner.", "a student.", "TC'24."]} />
+                <span style={{ color: "#7d9bff" }}>
+                  <Typewriter texts={["a learner.", "a student.", "Informatics`."]} />
                 </span>
               </h1>
 
@@ -385,7 +352,7 @@ export default function HomePage() {
                   { icon: <Mail className="w-5 h-5" />, href: "mailto:farelfebryan06@gmail.com" },
                 ].map((s, i) => (
                   <a key={i} href={s.href} target="_blank" rel="noopener noreferrer"
-                    className="transition-all hover:text-white hover:scale-110"
+                    className="transition-all hover:!text-[#7d9bff] hover:scale-110"
                     style={{ color: "rgba(255,255,255,0.4)" }}>
                     {s.icon}
                   </a>
@@ -411,11 +378,11 @@ export default function HomePage() {
                 enableTilt={true}
                 enableMobileTilt={false}
                 onContactClick={() => console.log("Contact clicked")}
-                behindGlowColor="rgba(148, 198, 255, 0.67)"
+                behindGlowColor="rgba(91, 130, 255, 0.45)"
                 iconUrl="/profile.jpg"
                 grainUrl="./grain.jpg"
                 behindGlowEnabled
-                innerGradient="linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)"
+                innerGradient="linear-gradient(145deg,#6b6b6b8c 0%,#d4d4d444 100%)"
                 className="farel-profile-card"
               />
             </div>
@@ -428,7 +395,7 @@ export default function HomePage() {
         <section className="section-pad" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
           <FadeIn>
             <p className="text-xs tracking-[0.25em] uppercase mb-10"
-              style={{ ...gm, color: "rgba(255,255,255,0.25)" }}>
+              style={{ ...gm, color: "#7d9bff" }}>
               What I Do
             </p>
           </FadeIn>
@@ -437,10 +404,10 @@ export default function HomePage() {
             {services.map((svc, i) => (
               <FadeIn key={i} delay={i * 120}>
                 <div
-                  className="p-6 md:p-8 hover:bg-white/[0.025] transition-all duration-200 hover:-translate-y-0.5 h-full"
+                  className="p-6 md:p-8 border-t-2 border-transparent hover:border-[#5b82ff] transition-all duration-200 hover:-translate-y-0.5 h-full"
                   style={{ backgroundColor: "#0f0f0f" }}
                 >
-                  <p className="text-xs mb-5" style={{ ...gm, color: "rgba(255,255,255,0.18)" }}>0{i + 1}</p>
+                  <p className="text-xs mb-5" style={{ ...gm, color: "#7d9bff" }}>/0{i + 1}</p>
                   <h3 className="font-semibold text-white text-lg mb-3" style={g}>{svc.title}</h3>
                   <p className="text-sm leading-relaxed" style={{ ...g, color: "rgba(255,255,255,0.38)" }}>{svc.desc}</p>
                 </div>
@@ -448,6 +415,9 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+
+        {/* ══════ SKYLINE ══════ */}
+        <SurabayaNight className="block w-full h-64 md:h-96" />
 
         {/* ══════ FOOTER ══════ */}
         <footer
@@ -462,7 +432,7 @@ export default function HomePage() {
             © 2024 Farel Febryan · Built with Next.js
           </p>
           <p style={{ ...gm, fontSize: "11px", color: "rgba(255,255,255,0.18)" }}>
-            Made with precision ✦
+            Surabaya, Indonesia
           </p>
         </footer>
       </main>

@@ -38,6 +38,7 @@ export interface Project {
     architecture?: string;
     challenges?: string[];
     links?: ProjectLinks;
+    writeups?: { label: string; href: string }[];
 }
 
 export const projects: Project[] = [
@@ -46,15 +47,23 @@ export const projects: Project[] = [
         featured: true,
         title: "DermaDiff: Improving Skin Lesion Classification of Rare Classes via Targeted Synthetic Augmentation with Latent Diffusion and Vision Foundation Models",
         subtitle: "AI Skin Analysis",
-        desc: "AI-powered skin condition analysis tool leveraging diffusion models for dermatological assessment and diagnosis support.",
+        desc: "Skin lesion classification trained with diffusion-augmented data. Each prediction comes with an attention heatmap and a MedGemma-written clinical explanation, as decision support rather than a diagnosis.",
         category: "AI / ML",
-        tags: ["Stable Diffusion Model", "Vision Foundation Model", "PanDerm", "PyTorch", "Computer Vision", "LoRA", "DoRA"],
+        tags: ["Stable Diffusion Model", "Vision Foundation Model", "PanDerm", "PyTorch", "Computer Vision", "LoRA", "DoRA", "MedGemma"],
         year: "2026",
         views: "0",
-        image: ["/dermadiff-1.png", "/dermadiff-6.png", "/dermadiff-2.png", "/dermadiff-5.png", "/dermadiff-4.png", "/dermadiff-3.png"],
-        longDesc: "Automated skin lesion classification from dermoscopic images suffers from severe class imbalance, in which diagnostically critical minority classes such as melanoma, a malignant skin cancer for which early detection is essential to patient survival, and dermatofibroma are substantially underrepresented relative to common conditions such as melanocytic nevi.We present DermaDiff, a targeted synthetic augmentation framework that compares four latent diffusion model configurations across three architectures(Stable Diffusion 2.1, Stable Diffusion XL, and Stable Diffusion 3.5 Large) and two parameter-efficient adaptation methods(LoRA and DoRA) to identify the most effective configuration for generating class- specific dermoscopic images for five minority classes.Generated images are directly combined with real data for training a PanDerm ViT - Large classifier.A five - way comparative study on HAM10000 demonstrates that diffusion - based augmentation consistently improves minority class recall, with Stable Diffusion XL DoRA attaining the highest Macro F1(0.847) and Weighted F1(0.897), and SD 3.5 Large yielding the largest melanoma recall gain(+10.8 percentage points).Under cross - domain evaluation on PAD - UFES - 20 dataset(clinical smartphone photographs), Stable Diffusion XL DoRA emerges as the strongest generalizer(accuracy 0.530).Our analysis reveals that generative quality metrics correlate with classification performance: configurations balancing sufficiently low FID with adequately high perceptual diversity(LPIPS) and structural similarity(MS - SSIM) consistently outperform those excelling in only one metric, confirming that stability across fidelity and diversity is a reliable predictor of classification gains.",
+        image: ["/dermadiff-new-1.png", "/dermadiff-new-2.png", "/dermadiff-new-3.png"],
+        longDesc: "Automated skin lesion classification from dermoscopic images suffers from severe class imbalance, in which diagnostically critical minority classes such as melanoma, a malignant skin cancer for which early detection is essential to patient survival, and dermatofibroma are substantially underrepresented relative to common conditions such as melanocytic nevi.We present DermaDiff, a targeted synthetic augmentation framework that compares four latent diffusion model configurations across three architectures(Stable Diffusion 2.1, Stable Diffusion XL, and Stable Diffusion 3.5 Large) and two parameter-efficient adaptation methods(LoRA and DoRA) to identify the most effective configuration for generating class- specific dermoscopic images for five minority classes.Generated images are directly combined with real data for training a PanDerm ViT - Large classifier.A five - way comparative study on HAM10000 demonstrates that diffusion - based augmentation consistently improves minority class recall, with Stable Diffusion XL DoRA attaining the highest Macro F1(0.847) and Weighted F1(0.897), and SD 3.5 Large yielding the largest melanoma recall gain(+10.8 percentage points).Under cross - domain evaluation on PAD - UFES - 20 dataset(clinical smartphone photographs), Stable Diffusion XL DoRA emerges as the strongest generalizer(accuracy 0.530).Our analysis reveals that generative quality metrics correlate with classification performance: configurations balancing sufficiently low FID with adequately high perceptual diversity(LPIPS) and structural similarity(MS - SSIM) consistently outperform those excelling in only one metric, confirming that stability across fidelity and diversity is a reliable predictor of classification gains.\n\nIn the web app, the PanDerm ViT-Large classifier returns a probability for each of seven classes together with an attention-rollout heatmap showing the regions the model weighted. MedGemma 4B-IT then reads the image, the heatmap and the probabilities, and writes a five-part clinical rationale. It is prompted to surface concerning features and never to tell a clinician that a lesion is safe. DermaDiff is a research prototype: the clinician makes the final call.",
         problem: "Skin lesion datasets suffer from severe class imbalance, rare conditions like dermatofibroma and vascular lesions make up less than 2% of training data, causing classifiers to underperform on these critical minority classes. Misdiagnosis of rare but dangerous conditions like melanoma can have life-threatening consequences.",
         features: [
+            {
+                title: "Attention Heatmap",
+                desc: "Attention rollout shows which regions of the dermoscopic image the classifier weighted for its prediction."
+            },
+            {
+                title: "MedGemma Clinical Explanation",
+                desc: "MedGemma 4B-IT reads the image, heatmap and class probabilities and writes a plain-language rationale the clinician can weigh."
+            },
             {
                 title: "LoRA & DoRA Fine-Tuning",
                 desc: "Rank-64 LoRA and DoRA adapters trained per minority class on Stable Diffusion 2.1, SDXL, and SD 3.5 Large for targeted and more stable synthetic image generation with improved representation capacity."
@@ -68,7 +77,7 @@ export const projects: Project[] = [
                 desc: "Systematic evaluation across five experiments (Baseline, SD 2.1 LoRA, SDXL LoRA, SD 3.5 LoRA, and SDXL DoRA) with comprehensive metrics including Weighted and Macro F1 also Recall."
             },
         ],
-        techStack: ["PyTorch", "Stable Diffusion", "HuggingFace", "diffusers", "PEFT/LoRA", "DoRA", "Google Colab", "Modal.com"],
+        techStack: ["PyTorch", "Stable Diffusion", "HuggingFace", "diffusers", "PEFT/LoRA", "DoRA", "MedGemma", "Next.js", "Google Colab", "Modal.com"],
         results: [
             { metric: "Weighted F1", baseline: 0.8785, best: 0.8972, experiment: "SDXL DoRA" },
             { metric: "Macro F1", baseline: 0.8114, best: 0.8482, experiment: "SD 3.5 Large" },
@@ -81,25 +90,56 @@ export const projects: Project[] = [
             "Fine-Tuning Stable Diffusion 3.5 Large with LoRA for around 35.000 dermascopic images require heavy computation",
         ],
         links: {
-            demo: "https://dermadiff-website.vercel.app",
+            demo: "https://dermadiff-web.vercel.app",
             github: "https://github.com/febryannnn/dermadiff",
-            paper: "https://dermadiff-website.vercel.app/paper"
+            paper: "https://dermadiff-web.vercel.app/documentation"
         },
+    },
+    {
+        id: "22",
+        featured: false,
+        title: "SafeFirst: PPE Compliance Monitoring from CCTV Photos and Video",
+        subtitle: "Construction Safety",
+        desc: "Web app that checks the personal protective equipment of construction workers in uploaded photos and video, and reports a compliance status for each worker.",
+        category: "AI / ML",
+        tags: ["Computer Vision", "Object Detection", "RF-DETR", "YOLO26", "ByteTrack"],
+        year: "2026",
+        views: "0",
+        image: ["/safefirst-1.png", "/safefirst-2.png", "/safefirst-3.png"],
+        longDesc: "SafeFirst checks whether construction workers wear the required personal protective equipment (PPE). Users upload a photo or video, choose which items are required (helmet, vest, gloves, goggles), and get a status for every worker: compliant, non-compliant or uncertain.\n\nAn RF-DETR Medium or YOLO26m detector finds five classes, ByteTrack follows each worker through the video, and each PPE item is matched to a worker by box overlap and body region. A majority vote over recent frames keeps the status from flickering. An optional vision-language model check adds scene awareness.",
+        problem: "Every worker on a site needs to be checked for the right protective equipment, including workers who move through a video or appear small and far from the camera.",
+        features: [
+            { title: "Per-Worker Status", desc: "Each worker gets a row showing which PPE is present, which is missing and the resulting status." },
+            { title: "Video Tracking & Timeline", desc: "Workers are tracked from the first frame to the last, and events appear on a timeline that jumps to that second." },
+            { title: "Selectable PPE", desc: "Choose which of helmet, vest, gloves and goggles are required in an area." },
+            { title: "API for Integrations", desc: "Image and video detection endpoints with background jobs and annotated results." },
+        ],
+        techStack: ["RF-DETR", "YOLO26", "ByteTrack", "Vision-Language Model", "Modal"],
+        challenges: [
+            "Very small workers in distant CCTV footage are hard to detect and are marked uncertain.",
+            "Training data comes from many sources with incomplete labels, so recall for workers, gloves and goggles can be lower.",
+            "This is an academic prototype: accuracy has not been measured on real CCTV footage.",
+        ],
+        links: { demo: "https://safefirst-app.vercel.app/", github: null, paper: null },
     },
     {
         id: "19",
         featured: false,
-        title: "Drone Fault Analysis using Graph Neural Network",
+        title: "Intelligent Multi-Sensor Fault Diagnosis in UAV Systems Using Ensembled Graph Neural Networks and Tree-Based Model",
         subtitle: "UAV Sensor Fault Diagnosis",
         desc: "Spatial-temporal GNN pipeline for UAV sensor fault classification, sensor localization, and fault propagation analysis across SIL, HIL, and real flight data.",
         category: "AI / ML",
         tags: ["Graph Neural Network", "Conv1D", "Transfer Entropy", "PyTorch", "Fault Diagnosis"],
         year: "2026",
         views: "0",
-        image: ["/pipeline-mci.png", "/prep-mci.png"],
-        longDesc: "A spatial-temporal deep learning pipeline for diagnosing sensor faults in drones (UAVs). Flight data from three domains, Software-in-the-Loop (SIL), Hardware-in-the-Loop (HIL), and real flights, is cleaned, merged, and aligned on shared sensor channels. Each flight is resampled to a 10 Hz grid of 150 timesteps, summarized with mean and standard deviation features, and cut into 64-timestep sliding windows for training.\n\nSensor relationships are modeled as a graph built from Maximal Information Coefficient (MIC) dependencies and directed with Transfer Entropy (TE). The resulting spatial-temporal dataset feeds two parallel branches: a Conv1D temporal branch and a GNN spatial branch. Their outputs drive a classification head for sensor fault classification (5-fold cross-validation, 80% train / 20% test) and a reconstruction head that rebuilds node signals, computes per-sensor residuals, localizes the faulty sensor, and interprets how the fault propagates along the TE-directed structure. Models are evaluated with accuracy, F1-score, recall, and precision.",
+        image: ["/drone-app-1.png", "/drone-app-3.png", "/pipeline-mci.png", "/prep-mci.png"],
+        longDesc: "A spatial-temporal deep learning pipeline for diagnosing sensor faults in drones (UAVs). Flight data from three domains, Software-in-the-Loop (SIL), Hardware-in-the-Loop (HIL), and real flights, is cleaned, merged, and aligned on shared sensor channels. Each flight is resampled to a 10 Hz grid of 150 timesteps, summarized with mean and standard deviation features, and cut into 64-timestep sliding windows for training.\n\nSensor relationships are modeled as a graph built from Maximal Information Coefficient (MIC) dependencies and directed with Transfer Entropy (TE). The resulting spatial-temporal dataset feeds two parallel branches: a Conv1D temporal branch and a GNN spatial branch. Their outputs drive a classification head for sensor fault classification (5-fold cross-validation, 80% train / 20% test) and a reconstruction head that rebuilds node signals, computes per-sensor residuals, localizes the faulty sensor, and interprets how the fault propagates along the TE-directed structure. Models are evaluated with accuracy, F1-score, recall, and precision.\n\nThe research is also available as a web app. Users upload a flight log (PX4 .ulg natively; CSV, ArduPilot and MAVLink logs are experimental) or pick a test flight, choose between the BGNN-GAT and iT-Graphormer models, and get one of six conditions (normal, accelerometer, barometer, GPS, gyroscope or magnetometer fault) with a diagnosis graph showing the root sensor and how the fault propagates.",
         problem: "Drone sensor faults such as GPS failures can cascade into other subsystems and lead to crashes. Most diagnosis methods only classify the fault type, and models trained on simulation data often fail on real flights. A practical system must also pinpoint which sensor is faulty, explain how the fault spreads, and generalize across simulated and real domains.",
         features: [
+            {
+                title: "Web Diagnosis App",
+                desc: "Upload a flight log or pick a test flight, then read the predicted condition and the diagnosis graph. Built with Next.js, with a FastAPI model server on Modal."
+            },
             {
                 title: "Multi-Domain Dataset Preparation",
                 desc: "Merges SIL, HIL, and real flight data with shared channel selection, real-domain active sensor selection, and normalization into one consistent dataset."
@@ -117,7 +157,7 @@ export const projects: Project[] = [
                 desc: "Classifies the fault type, then reconstructs node signals to compute per-sensor residuals, localize the faulty sensor, and interpret fault propagation."
             },
         ],
-        techStack: ["Python", "PyTorch", "PyTorch Geometric", "NumPy", "Pandas", "Scikit-Learn", "Google Colab"],
+        techStack: ["Python", "PyTorch", "PyTorch Geometric", "NumPy", "Pandas", "Scikit-Learn", "Google Colab", "Next.js", "FastAPI", "Modal"],
         architecture: "/pipeline-mci.png",
         challenges: [
             "Aligning timestamps and sensor channels across SIL, HIL, and real flights so one model can use all three domains.",
@@ -125,7 +165,7 @@ export const projects: Project[] = [
             "Building a stable sensor graph where Transfer Entropy gives meaningful edge directions for propagation analysis.",
             "Going beyond fault-type classification to localize the faulty sensor and explain how the fault spreads.",
         ],
-        links: { demo: null, github: null, paper: null },
+        links: { demo: "https://drone-fault-analysis-app.vercel.app", github: "https://github.com/febryannnn/drone-fault-analysis-app", paper: "/drone-fault.pdf" },
     },
     {
         id: "20",
@@ -241,7 +281,7 @@ export const projects: Project[] = [
         views: "0",
         image: ["/pelindo-3.png", "/miro.png", "/rag-1.jpeg", "/rag.jpeg", "/pelindo-0.png", "/pelindo-1.png", "/pelindo-2.png", "/pelindo-4.png"],
         longDesc: "myPelindo RAG is an intelligent One Gate Customer Portal designed to integrate fragmented logistics services across Pelindo subholdings into a unified digital platform. Leveraging Retrieval-Augmented Generation (RAG), the system provides a smart logistics assistant capable of understanding user queries, retrieving relevant operational data, and generating context-aware responses. The platform integrates multiple legacy systems such as Phinnisi, Palapa, Maleo, and Praya through an API Gateway, while utilizing vector databases and LLMs to deliver intelligent recommendations, document guidance, and real-time operational insights.",
-        problem: "Post-merger Pelindo systems remain fragmented across multiple portals, billing systems, and operational platforms, leading to inefficient workflows, lack of data integration, and poor customer experience. Additionally, users—especially new exporters—struggle with complex documentation and logistics procedures without intelligent guidance.  [oai_citation:0‡Copy of Proposal ICON 3.0 One Gate Customer Portal.pdf](sediment://file_000000005bc8720ba2cb0ed3755e6e7e)",
+        problem: "Post-merger Pelindo systems remain fragmented across multiple portals, billing systems, and operational platforms, leading to inefficient workflows, lack of data integration, and poor customer experience. Additionally, users—especially new exporters—struggle with complex documentation and logistics procedures without intelligent guidance.",
         features: [
             {
                 title: "RAG-based AI Assistant",
@@ -294,52 +334,56 @@ export const projects: Project[] = [
     {
         id: "12",
         featured: false,
-        title: "ISPU Pollutant Forecasting with Chronos-T5-Small Foundation Model (Datavidia)",
-        subtitle: "Environmental Intelligence System",
-        desc: "AI-powered air quality monitoring and forecasting platform using Chronos foundation model for time series prediction.",
+        title: "PARCEL, PACT, CIPHER and ORCA: Delivery Status, Disaster Typing, Cipher Induction and Panoptic Segmentation (Datavidia 11.0)",
+        subtitle: "Four-task data science competition, preliminary round",
+        desc: "Four solutions by team Krocoilo for the Datavidia 11.0 preliminary round, covering tabular, aerial imagery, text and segmentation tasks.",
         category: "AI / ML",
-        tags: ["Time Series", "Chronos", "Forecasting", "Boosting Model"],
+        tags: ["Ensemble Learning", "Computer Vision", "DINOv2", "Transformer", "Tabular", "Panoptic Segmentation"],
         year: "2026",
         views: "0",
-        image: ["/ispu-0.png", "/ispu.png", "/ispu-1.png"],
-        longDesc: "ISPU Analytics is a data-driven platform designed to monitor and forecast air quality levels using historical and real-time environmental data. The system processes ISPU indicators such as PM2.5, PM10, CO, NO2, and SO2, and leverages Chronos, a time series foundation model, to generate accurate multi-step forecasts. By utilizing pretrained temporal representations, the model captures complex seasonal patterns and trends, providing more robust predictions compared to traditional statistical or machine learning approaches. The platform also offers interactive visualizations and actionable insights for environmental monitoring and public health awareness.",
-        problem: "Air pollution data is often underutilized and difficult for the public to interpret. Traditional forecasting approaches struggle to capture complex temporal dependencies, making it difficult to anticipate hazardous air conditions and respond proactively.",
+        image: ["/datavidia-parcel.png", "/datavidia-pact.png", "/datavidia-cipher.png", "/datavidia-orca.png"],
+        longDesc: "Datavidia 11.0 preliminary round, solved by team Krocoilo (Institut Teknologi Sepuluh Nopember) with one method per task.\n\nPARCEL (Task 1) classifies 362,245 shipments into seven handling statuses from nine relational logistics tables. It aligns train and test customer profiles, models customer effects with an empirical Bayes GLMM, stacks a 27-model ensemble and tunes the decision rule for Macro-F1.\n\nPACT (Task 2) sorts 3,180 pre- and post-event aerial image pairs into six disaster types with no labelled data, using frozen DINOv2 embeddings, a consensus over 20 clusterings and graph label propagation.\n\nCIPHER (Task 3) induces unknown word ciphers from a few example sentences with an ensemble of 11 parallel encoders.\n\nORCA (Task 4) does panoptic segmentation of corrupted indoor photos from 302 training images, combining two EoMT model families (DINOv2 and DINOv3) with a noise-aware inference step.",
+        problem: "Each task breaks a usual assumption: test customer profiles are built differently from training ones, the disaster images have no labels, the cipher query words never appear in the examples, and the test photos are far noisier than the training photos.",
         features: [
             {
-                title: "Chronos-based Forecasting",
-                desc: "Utilizes Chronos time series foundation model for accurate multi-step air quality prediction across multiple pollutant indicators."
+                title: "PARCEL: shipment status",
+                desc: "Frozen customer profiles, customer random effects and a hybrid super-stacker over 27 models."
             },
             {
-                title: "Multi-Variable Analysis",
-                desc: "Analyzes relationships between multiple pollutants to understand contributing factors to air quality changes."
+                title: "PACT: disaster typing without labels",
+                desc: "Nuisance-filtered DINOv2 embeddings, weighted consensus clustering and graph propagation."
+            },
+            {
+                title: "CIPHER: few-shot cipher induction",
+                desc: "Letter-offset features and parallel encoders that predict two candidates in a single forward pass."
+            },
+            {
+                title: "ORCA: corruption-robust segmentation",
+                desc: "Orientation fix, corruption augmentation, a noise gate and separate fusion for stuff and thing classes."
             },
         ],
-        techStack: [
-            "Python",
-            "Chronos (Time Series Foundation Model)",
-            "PyTorch",
-            "Pandas",
-            "Matplotlib",
-            "Jupyter Notebook",
-            "Streamlit"
+        techStack: ["Python", "PyTorch", "CatBoost", "XGBoost", "LightGBM", "scikit-learn", "DINOv2", "DINOv3", "EoMT"],
+        results: [
+            { metric: "Task 1 Macro-F1 (public LB)", baseline: 0.57331, best: 0.61701, experiment: "PARCEL" },
+            { metric: "Task 2 Macro-F1 (public LB)", baseline: 0.18345, best: 0.73564, experiment: "PACT" },
+            { metric: "Task 3 Acc@2 (public LB)", baseline: 0.92056, best: 0.93617, experiment: "CIPHER" },
+            { metric: "Task 4 PQ (public LB)", baseline: 0.33122, best: 0.39221, experiment: "ORCA" },
         ],
-        // results: [
-        //     { metric: "Forecast Horizon", value: "Multi-step (up to 7 days)" },
-        //     { metric: "Prediction Stability", value: "Improved vs baseline ML models" },
-        //     { metric: "Use Case Impact", value: "Early warning for air pollution spikes" }
-        // ],
-        // architecture: "/ispu-arch.png",
         challenges: [
-            "Adapting Chronos pretrained model to domain-specific environmental data.",
-            "Handling missing and noisy sensor data in time series inputs.",
-            "Aligning multi-variable pollutant data into consistent temporal windows.",
-            "Balancing model accuracy with computational efficiency for real-time forecasting."
+            "Closing the gap between cross-validation and leaderboard scores caused by differently built test profiles.",
+            "Choosing representations and clusterings without any labels.",
+            "Generalising cipher rules letter by letter to words that were never seen.",
+            "Keeping small, touching objects detectable under noise and blur."
         ],
         links: {
             demo: null,
             github: null,
             paper: null
-        }
+        },
+        writeups: [
+            { label: "Write-up: Task 1 & 2", href: "/Krocoilo_1_WU.pdf" },
+            { label: "Write-up: Task 3 & 4", href: "/Krocoilo_2_WU.pdf" },
+        ],
     },
     {
         id: "03",
@@ -586,6 +630,27 @@ export const projects: Project[] = [
         links: { demo: "https://felucretia.com", github: null, paper: null },
     }
 ];
+
+export type Group = "Professional Projects" | "Competition Projects" | "Side Projects";
+
+export const groups: Group[] = ["Professional Projects", "Competition Projects", "Side Projects"];
+
+const professionalIds = ["08", "22", "19"]; // DermaDiff, SafeFirst, Drone Fault
+const competitionIds = ["20", "05", "11", "12"]; // NexWave, Pothole, myPelindo, Datavidia
+
+export function getGroup(project: Project): Group {
+    if (professionalIds.includes(project.id)) return "Professional Projects";
+    if (competitionIds.includes(project.id)) return "Competition Projects";
+    return "Side Projects";
+}
+
+export const sideTracks = ["Software", "Data / AI"] as const;
+
+const softwareIds = ["21", "10", "02", "04"]; // TCancy, Victoria Property, TCanteen, Lucretia
+
+export function getSideTrack(project: Project): (typeof sideTracks)[number] {
+    return softwareIds.includes(project.id) ? "Software" : "Data / AI";
+}
 
 export function getProjectById(id: string) {
     return projects.find(p => p.id === id) ?? null;

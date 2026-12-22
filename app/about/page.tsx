@@ -1,29 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import ProjectArt from "@/components/ProjectArt";
+import SurabayaNight from "@/components/SurabayaNight";
 import { Mail, Github, Linkedin, Twitter, Download, ArrowRight, Eye } from "lucide-react";
 
-const g = { fontFamily: "var(--font-geist), sans-serif" } as const;
-const gm = { fontFamily: "var(--font-geist-mono), monospace" } as const;
+const g = { fontFamily: "var(--font-jakarta), sans-serif" } as const;
+const gm = { fontFamily: "var(--font-jakarta), sans-serif" } as const;
 const gs = { fontFamily: "var(--font-script), cursive" } as const;
 
+// Mirrors the "Professional Experiences" section of public/CV.pdf
 const experience = [
-    // { role: "Data Structure Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: false },
-    // { role: "Linear Algebra Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: true },
-    // { role: "Machine Learning Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: true },
-    { role: "Intelligent Information Management Laboratory ML Engineer", company: "IIM Laboratory", location: "Surabaya", period: "2026", current: true },
-    { role: "Applied Modelling and Computation Research Assistant", company: "AMC Laboratory", location: "Surabaya", period: "2026", current: true },
-    { role: "Machine Learning Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: true },
-    { role: "Linear Algebra Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: true },
-    { role: "Intelligent Computing and Vision Lab Assistant", company: "KCV Laboratory", location: "Surabaya", period: "2026", current: true },
-    { role: "Staff External Affairs", company: "HMTC", location: "Surabaya", period: "2026", current: true },
-    { role: "Numerical Computing Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: false },
-    { role: "Data Structure Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: false },
-    { role: "Database Administrator SPMB Jawa Timur 2026", company: "Dinas Pendidikan Provinsi", location: "Surabaya, Jawa Timur", period: "2026", current: false },
-    { role: "Digital Marketing Staff", company: "PT. Wahana Supra Sinergi", location: "Remote Work", period: "2025", current: false },
-    // { role: "Linear Algebra Teaching Assistant", company: "ITS", location: "Surabaya", period: "2026", current: true },
-
-
+    { role: "Machine Learning Engineer", company: "Intelligent Information Management Laboratory", location: "Surabaya", period: "Sep 2026 — Present", current: true },
+    { role: "Lab Assistant Vice Coordinator", company: "Intelligent Computing and Vision Laboratory", location: "Surabaya", period: "May 2026 — Present", current: true },
+    { role: "Teaching & Research Assistant", company: "Informatics Engineering Department, ITS", location: "Surabaya", period: "Aug 2025 — Present", current: true },
+    { role: "Software Engineer Intern", company: "PT. Metafora Indonesia Teknologi", location: "Bantul, Yogyakarta", period: "Jul 2026 — Aug 2026", current: false },
+    { role: "Database Administrator", company: "SPMB Jawa Timur 2026", location: "Surabaya", period: "Jan 2026 — Jul 2026", current: false },
 ];
 
 const tools = [
@@ -49,8 +41,9 @@ export default function AboutPage() {
         <main style={{ backgroundColor: "#0f0f0f", color: "#ededed", minHeight: "100vh" }}>
 
             {/* ── HERO ── */}
-            <section className="px-8 md:px-16 lg:px-24 pt-28 pb-16" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-                <div className="flex flex-col lg:flex-row gap-10 items-start lg:items-end justify-between">
+            <section className="relative overflow-hidden px-8 md:px-16 lg:px-24 pt-28 pb-16" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                <div aria-hidden className="pointer-events-none absolute -top-40 right-0 h-[34rem] w-[34rem] rounded-full bg-[#2f4fd0]/20 blur-3xl" />
+                <div className="relative flex flex-col lg:flex-row gap-12 items-start lg:items-center justify-between">
                     <div className="max-w-xl">
                         {/* Avatar */}
                         {/* <div
@@ -58,43 +51,46 @@ export default function AboutPage() {
                             style={{ ...g, backgroundColor: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.1)" }}
                         >
                             FF
-                            <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-green-400 border-2" style={{ borderColor: "#0f0f0f", boxShadow: "0 0 6px #4ade80" }} />
+                            <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-neutral-200 border-2" style={{ borderColor: "#0f0f0f", boxShadow: "0 0 6px #e5e5e5" }} />
                         </div> */}
 
                         {/* Status */}
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-xs"
                             style={{ ...g, backgroundColor: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.45)" }}>
-                            <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#7d9bff] shadow-[0_0_8px_#5b82ff]" />
                             Open to opportunities
                         </div>
 
                         {/* Script + bold headline */}
                         <p className="text-3xl leading-none mb-1" style={{ ...g, color: "rgba(255,255,255,0.3)" }}>Hello, I&apos;m</p>
                         <h1 className="font-bold text-white mb-2" style={{ ...g, fontSize: "clamp(2.2rem,5vw,4rem)", lineHeight: 1.05 }}>
-                            Farel Febryan
+                            Farel <span className="text-[#7d9bff]">Febryan</span>
                         </h1>
                         <p className="text-sm tracking-[0.15em] uppercase mb-6" style={{ ...gm, color: "rgba(255,255,255,0.25)" }}>
                             Undergraduate Student · ITS Surabaya, Indonesia
                         </p>
                         <p className="text-base leading-[1.8]" style={{ ...g, color: "rgba(255,255,255,0.42)", maxWidth: "420px" }}>
-                            Second year Informatics student at ITS, passionate about machine learning, data science, and web development, focused on building impactful and intelligent solutions.
+                            Third year Informatics student at ITS, passionate about machine learning, data science, and web development, focused on building impactful and intelligent solutions.
                         </p>
-                    </div>
-
                     <a
                         href="/CV.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-10 py-2.5 text-sm text-white rounded-xl transition-all hover:bg-white/12 shrink-0"
-                        style={{
-                            ...g,
-                            backgroundColor: "rgba(255,255,255,0.07)",
-                            border: "1px solid rgba(255,255,255,0.1)"
-                        }}
+                        className="mt-8 inline-flex items-center gap-2 px-10 py-2.5 text-sm text-white rounded-xl border border-[#5b82ff]/70 bg-[#5b82ff]/20 transition-colors hover:bg-[#5b82ff]/35"
+                        style={g}
                     >
                         <Eye className="w-4 h-4" />
                         View CV
                     </a>
+                    </div>
+
+                    {/* illustration with an offset blue frame */}
+                    <div className="relative w-full lg:max-w-lg">
+                        <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-[#5b82ff]/50" />
+                        <div className="relative aspect-[20/9] overflow-hidden rounded-2xl border border-white/10">
+                            <ProjectArt id="about" className="h-full w-full" />
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -103,28 +99,28 @@ export default function AboutPage() {
 
                 {/* LEFT */}
                 <div className="px-8 md:px-16 lg:px-24 py-14" style={{ borderRight: "1px solid rgba(255,255,255,0.06)" }}>
-                    <p className="text-xs tracking-[0.25em] uppercase mb-6" style={{ ...gm, color: "rgba(255,255,255,0.22)" }}>About</p>
+                    <p className="text-xs tracking-[0.25em] uppercase mb-6" style={{ ...gm, color: "#7d9bff" }}>About</p>
 
                     <p className="text-base leading-[1.85] mb-5" style={{ ...g, color: "rgba(255,255,255,0.42)" }}>
-                        I’m a second year <span style={{ color: "rgba(255,255,255,0.9)" }}>Informatics student at ITS</span> driven by a strong curiosity for how technology shapes the way we solve real world problems. I’m especially enthusiastic about <span style={{ color: "rgba(255,255,255,0.9)" }}>machine learning</span>, <span style={{ color: "rgba(255,255,255,0.9)" }}>data science</span>, and <span style={{ color: "rgba(255,255,255,0.9)" }}>web development</span>, exploring how these fields connect to build <span style={{ color: "rgba(255,255,255,0.9)" }}>intelligent and impactful systems</span>.
+                        I’m a third year <span style={{ color: "#a9bcff" }}>Informatics student at ITS</span> driven by a strong curiosity for how technology shapes the way we solve real world problems. I’m especially enthusiastic about <span style={{ color: "#a9bcff" }}>machine learning</span>, <span style={{ color: "#a9bcff" }}>data science</span>, and <span style={{ color: "#a9bcff" }}>web development</span>, exploring how these fields connect to build <span style={{ color: "#a9bcff" }}>intelligent and impactful systems</span>.
                     </p>
 
                     <p className="text-base leading-[1.85] mb-5" style={{ ...g, color: "rgba(255,255,255,0.42)" }}>
-                        I love turning ideas into <span style={{ color: "rgba(255,255,255,0.9)" }}>working solutions</span>, whether that means training models, analyzing data for insights, or building clean and responsive web applications. For me, learning is not just about completing coursework, but about <span style={{ color: "rgba(255,255,255,0.9)" }}>continuously improving and experimenting</span> to understand how things work under the hood.
+                        I love turning ideas into <span style={{ color: "#a9bcff" }}>working solutions</span>, whether that means training models, analyzing data for insights, or building clean and responsive web applications. For me, learning is not just about completing coursework, but about <span style={{ color: "#a9bcff" }}>continuously improving and experimenting</span> to understand how things work under the hood.
                     </p>
 
                     <p className="text-base leading-[1.85] mb-12" style={{ ...g, color: "rgba(255,255,255,0.42)" }}>
-                        Outside of academics, I enjoy diving into <span style={{ color: "rgba(255,255,255,0.9)" }}>side projects</span>, sharpening my <span style={{ color: "rgba(255,255,255,0.9)" }}>problem solving skills</span>, and staying updated with new tools and technologies that push me to <span style={{ color: "rgba(255,255,255,0.9)" }}>grow as a developer</span>.
+                        Outside of academics, I enjoy diving into <span style={{ color: "#a9bcff" }}>side projects</span>, sharpening my <span style={{ color: "#a9bcff" }}>problem solving skills</span>, and staying updated with new tools and technologies that push me to <span style={{ color: "#a9bcff" }}>grow as a developer</span>.
                     </p>
 
-                    <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ ...gm, color: "rgba(255,255,255,0.22)" }}>Contact</p>
+                    <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ ...gm, color: "#7d9bff" }}>Contact</p>
                     <div className="flex flex-col gap-2">
                         {contacts.map(c => (
                             <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer"
                                 className="flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all group hover:translate-x-1"
                                 style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
                                 <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                                    style={{ backgroundColor: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.4)" }}>
+                                    style={{ backgroundColor: "rgba(91,130,255,0.14)", color: "#8ea6f5" }}>
                                     {c.icon}
                                 </div>
                                 <div className="flex-1 min-w-0">
@@ -139,16 +135,16 @@ export default function AboutPage() {
 
                 {/* RIGHT */}
                 <div className="px-8 md:px-16 py-14">
-                    <p className="text-xs tracking-[0.25em] uppercase mb-6" style={{ ...gm, color: "rgba(255,255,255,0.22)" }}>Experience</p>
+                    <p className="text-xs tracking-[0.25em] uppercase mb-6" style={{ ...gm, color: "#7d9bff" }}>Experience</p>
                     <div className="flex flex-col mb-14" style={{ gap: 0 }}>
                         {experience.map((e, i) => (
                             <div key={e.role} className="py-5 flex items-start gap-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
                                 <div className="mt-1.5 shrink-0">
                                     <span className="block w-2 h-2 rounded-full"
                                         style={{
-                                            backgroundColor: e.current ? "#4ade80" : "transparent",
-                                            border: `1px solid ${e.current ? "#4ade80" : "rgba(255,255,255,0.2)"}`,
-                                            boxShadow: e.current ? "0 0 6px rgba(74,222,128,0.5)" : "none",
+                                            backgroundColor: e.current ? "#7d9bff" : "transparent",
+                                            border: `1px solid ${e.current ? "#7d9bff" : "rgba(91,130,255,0.5)"}`,
+                                            boxShadow: e.current ? "0 0 8px #5b82ff" : "none",
                                         }}
                                     />
                                 </div>
@@ -156,24 +152,24 @@ export default function AboutPage() {
                                     <p className="text-sm font-medium text-white mb-0.5" style={g}>{e.role}</p>
                                     <p className="text-xs" style={{ ...gm, color: "rgba(255,255,255,0.28)" }}>{e.company} · {e.location}</p>
                                 </div>
-                                <span className="text-[11px] shrink-0" style={{ ...gm, color: e.current ? "#4ade80" : "rgba(255,255,255,0.2)" }}>{e.period}</span>
+                                <span className="text-[11px] shrink-0" style={{ ...gm, color: e.current ? "#8ea6f5" : "rgba(255,255,255,0.2)" }}>{e.period}</span>
                             </div>
                         ))}
                     </div>
 
-                    <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ ...gm, color: "rgba(255,255,255,0.22)" }}>Education</p>
+                    <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ ...gm, color: "#7d9bff" }}>Education</p>
                     <div className="mb-14 pb-8" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
                         <p className="text-sm font-medium text-white mb-0.5" style={g}>Undergraduate Students Informatics Engineering</p>
                         <p className="text-xs mb-1" style={{ ...gm, color: "rgba(255,255,255,0.28)" }}>Institut Teknologi Sepuluh Nopember · Surabaya, Jawa Timur, Indonesia</p>
                         <span className="text-[11px]" style={{ ...gm, color: "rgba(255,255,255,0.2)" }}>2024 — 2028 (Expected)</span>
                     </div>
 
-                    <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ ...gm, color: "rgba(255,255,255,0.22)" }}>Tools & Tech</p>
+                    <p className="text-xs tracking-[0.25em] uppercase mb-5" style={{ ...gm, color: "#7d9bff" }}>Tools & Tech</p>
                     <div className="grid grid-cols-2 gap-2">
                         {tools.map(t => (
                             <div key={t} className="flex items-center gap-2.5 px-3.5 py-2.5 text-sm rounded-xl transition-colors hover:border-white/12"
                                 style={{ ...g, backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.42)" }}>
-                                <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: "rgba(255,255,255,0.25)" }} />
+                                <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: "#5b82ff" }} />
                                 {t}
                             </div>
                         ))}
@@ -192,7 +188,7 @@ export default function AboutPage() {
                 </div>
                 <div className="flex gap-3 shrink-0">
                     <a href="mailto:farelfebryan06@gmail.com" className="flex items-center gap-2 px-5 py-2.5 text-sm text-white rounded-xl transition-all hover:bg-white/12"
-                        style={{ ...g, backgroundColor: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)" }}>
+                        style={{ ...g, backgroundColor: "rgba(91,130,255,0.2)", border: "1px solid rgba(91,130,255,0.7)" }}>
                         <Mail className="w-4 h-4" /> Get in Touch
                     </a>
                     <Link href="/projects" className="flex items-center gap-2 px-5 py-2.5 text-sm rounded-xl transition-all hover:bg-white/6"
@@ -202,9 +198,11 @@ export default function AboutPage() {
                 </div>
             </section>
 
+            <SurabayaNight className="block w-full h-56 md:h-80" />
+
             <footer className="px-8 md:px-16 lg:px-24 py-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-                <p style={{ ...gm, fontSize: "11px", color: "rgba(255,255,255,0.18)" }}>© 2024 Alexander Reid · Available for freelance</p>
-                <p style={{ ...gm, fontSize: "11px", color: "rgba(255,255,255,0.18)" }}>Made with precision ✦</p>
+                <p style={{ ...gm, fontSize: "11px", color: "rgba(255,255,255,0.18)" }}>© 2024 Farel Febryan</p>
+                <p style={{ ...gm, fontSize: "11px", color: "rgba(255,255,255,0.18)" }}>Surabaya, Indonesia</p>
             </footer>
         </main>
     );
