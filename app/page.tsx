@@ -303,6 +303,11 @@ export default function HomePage() {
             pointerEvents: "none",
           }} />
 
+          {/* Phones only: the profile photo, faint, behind the text (wider screens show the card) */}
+          <div aria-hidden className="md:hidden pointer-events-none absolute inset-0 z-[2]">
+            <img src="/photos/profile-bg.jpg" alt="" className="h-full w-full object-cover object-top opacity-30 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
+          </div>
+
           {/* Content row */}
           <div className="hero-inner">
 
