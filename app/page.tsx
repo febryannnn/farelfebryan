@@ -113,16 +113,12 @@ function MagneticBtn({ children, href, primary }: { children: React.ReactNode; h
 /* ─── Data ─── */
 const services = [
   {
-    title: "Deep Learning",
-    desc: "Developing deep learning models that process large amounts of data to identify patterns, make predictions, and power modern AI applications."
+    title: "Data and Statistics",
+    desc: "Cleaning, exploring, and visualizing data, and applying statistical methods to find patterns and support data-driven decisions."
   },
   {
-    title: "Machine Learning",
-    desc: "Building predictive models and intelligent systems using Python, scikit-learn, and deep learning frameworks to solve real-world problems."
-  },
-  {
-    title: "Data Science",
-    desc: "Data cleaning, exploratory analysis, and visualization to extract meaningful insights and support data-driven decision making."
+    title: "Machine Learning, Deep Learning and LLM",
+    desc: "Building machine learning, deep learning, and LLM-powered systems with Python, from experiments to applications that solve real-world problems."
   },
   {
     title: "Software Development",
@@ -188,14 +184,9 @@ export default function HomePage() {
           gap: 1px;
           background-color: rgba(255,255,255,0.06);
         }
-        @media (min-width: 640px) {
+        @media (min-width: 768px) {
           .services-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-        @media (min-width: 1024px) {
-          .services-grid {
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
           }
         }
 
