@@ -47,15 +47,6 @@ export default function Navbar() {
                             </Link>
                         );
                     })}
-
-                    <span className="w-px h-4 mx-1" style={{ backgroundColor: "rgba(255,255,255,0.12)" }} />
-
-                    <button
-                        className="px-4 py-1.5 rounded-xl text-sm transition-all flex items-center gap-1.5"
-                        style={{ ...g, color: "rgba(255,255,255,0.45)" }}
-                    >
-                        More <span style={{ fontSize: "10px" }}>▾</span>
-                    </button>
                 </div>
 
                 {/* Mobile */}
@@ -142,15 +133,6 @@ export default function Navbar() {
                             </Link>
                         );
                     })}
-
-                    <span className="w-full h-px my-1" style={{ backgroundColor: "rgba(255,255,255,0.08)" }} />
-
-                    <button
-                        className="px-4 py-2.5 rounded-xl text-sm text-left flex items-center gap-1.5"
-                        style={{ ...g, color: "rgba(255,255,255,0.55)" }}
-                    >
-                        More <span style={{ fontSize: "10px" }}>▾</span>
-                    </button>
                 </div>
             )}
         </>

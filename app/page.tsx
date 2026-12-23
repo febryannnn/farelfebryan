@@ -3,9 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Github, Twitter, Linkedin, Mail, ArrowDown } from "lucide-react";
-import ProfileCard from '@/components/ProfileCard';
-// import '@/components/ProfileCard.css';
-import { FaCode } from "react-icons/fa";
 import LiquidEther from '@/components/LiquidEther';
 import SurabayaNight from '@/components/SurabayaNight';
 
@@ -104,7 +101,7 @@ function MagneticBtn({ children, href, primary }: { children: React.ReactNode; h
         transition: "transform 0.2s ease, background-color 0.2s, border-color 0.2s",
         backgroundColor: primary ? "rgba(91,130,255,0.22)" : "transparent",
         border: `1px solid ${primary ? "rgba(91,130,255,0.7)" : "rgba(91,130,255,0.25)"}`,
-        color: primary ? "#fff" : "rgba(255,255,255,0.45)",
+        color: primary ? "#fff" : "rgba(255,255,255,0.75)",
         backdropFilter: "blur(8px)",
         whiteSpace: "nowrap",
       }}>
@@ -154,47 +151,14 @@ export default function HomePage() {
           text-align: center;
         }
 
-        /* Min height only on tablet+ */
+        /* Full-screen hero on tablet+, content centered */
         @media (min-width: 768px) {
-          section.hero-section { min-height: 100vh; }
+          section.hero-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+          .hero-inner { padding: 7rem 4rem 4rem; }
         }
 
-        /* Tablet+ → side-by-side */
-        @media (min-width: 768px) {
-          .hero-inner {
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: center;
-            text-align: left;
-            padding: 6rem 4rem 4rem;
-            gap: 2rem;
-          }
-        }
-
-        /* Desktop */
-        @media (min-width: 1024px) {
-          .hero-inner {
-            padding: 6rem 6rem 4rem;
-          }
-        }
-
-        /* Text block */
         .hero-text {
-          flex-shrink: 0;
-          max-width: 100%;
-        }
-        @media (min-width: 768px) {
-          .hero-text {
-            max-width: 440px;
-            margin-left: 5rem;
-          }
-        }
-        @media (min-width: 1024px) {
-          .hero-text {
-            max-width: 520px;
-            flex-shrink: 1;
-            margin-left: clamp(0px, calc((100vw - 1280px) / 2), 5rem);
-          }
+          max-width: 720px;
         }
 
         /* CTA buttons */
@@ -207,9 +171,6 @@ export default function HomePage() {
           justify-content: center;
           flex-wrap: wrap;
         }
-        @media (min-width: 768px) {
-          .hero-ctas { justify-content: flex-start; }
-        }
 
         /* Social icons */
         .hero-socials {
@@ -218,24 +179,6 @@ export default function HomePage() {
           gap: 1rem;
           animation: fadeUp 0.6s ease 0.6s both;
           justify-content: center;
-        }
-        @media (min-width: 768px) {
-          .hero-socials { justify-content: flex-start; }
-        }
-
-        /* ProfileCard wrapper – hidden on small mobile, shown md+ */
-        .hero-card {
-          display: none;
-          flex: 0 0 auto;
-          animation: fadeUp 0.8s ease 0.3s both;
-        }
-        @media (min-width: 768px) {
-          .hero-card {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: clamp(0px, calc((100vw - 1280px) / 2), 5rem);
-          }
         }
 
         /* Services grid */
@@ -303,15 +246,15 @@ export default function HomePage() {
             pointerEvents: "none",
           }} />
 
-          {/* Phones only: the profile photo, faint, behind the text (wider screens show the card) */}
-          <div aria-hidden className="md:hidden pointer-events-none absolute inset-0 z-[2]">
-            <img src="/photos/profile-bg.jpg" alt="" className="h-full w-full object-cover object-top opacity-30 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
+          {/* Profile photo, faint, behind the text */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 z-[2]">
+            <img src="/photos/hero.jpg" alt="" className="h-full w-full object-cover object-[52%_top] md:object-top opacity-30 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
           </div>
 
-          {/* Content row */}
+          {/* Content */}
           <div className="hero-inner">
 
-            {/* Left: text */}
+            {/* Text */}
             <div className="hero-text">
 
               {/* Headline */}
@@ -325,7 +268,7 @@ export default function HomePage() {
               >
                 I&apos;m Farel Febryan<br />
                 <span style={{ color: "#7d9bff" }}>
-                  <Typewriter texts={["a learner.", "a student.", "Informatics`."]} />
+                  <Typewriter texts={["a learner.", "a student.", "Informatics."]} />
                 </span>
               </h1>
 
@@ -333,9 +276,9 @@ export default function HomePage() {
               <p className="mb-8 leading-relaxed" style={{
                 ...g,
                 fontSize: "1rem",
-                color: "rgba(255,255,255,0.55)",
-                maxWidth: 400,
-                margin: "0 auto 2rem 0",
+                color: "rgba(255,255,255,0.72)",
+                maxWidth: 440,
+                margin: "0 auto 2rem",
                 animation: "fadeUp 0.6s ease 0.3s both",
               }}>
                 Informatics student passionate about data science and software development,
@@ -358,38 +301,11 @@ export default function HomePage() {
                 ].map((s, i) => (
                   <a key={i} href={s.href} target="_blank" rel="noopener noreferrer"
                     className="transition-all hover:!text-[#7d9bff] hover:scale-110"
-                    style={{ color: "rgba(255,255,255,0.4)" }}>
+                    style={{ color: "rgba(255,255,255,0.7)" }}>
                     {s.icon}
                   </a>
                 ))}
               </div>
-            </div>
-
-            {/* Right: ProfileCard */}
-            <div className="hero-card">
-              <ProfileCard
-                name="Farel Febryan"
-                title={
-                  <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <FaCode />
-                    Informatics Student
-                  </span>
-                }
-                handle="farelfebryan"
-                status="Online"
-                contactText="Contact Me"
-                avatarUrl="/profile.JPG"
-                showUserInfo
-                enableTilt={true}
-                enableMobileTilt={false}
-                onContactClick={() => console.log("Contact clicked")}
-                behindGlowColor="rgba(91, 130, 255, 0.45)"
-                iconUrl="/profile.jpg"
-                grainUrl="./grain.jpg"
-                behindGlowEnabled
-                innerGradient="linear-gradient(145deg,#6b6b6b8c 0%,#d4d4d444 100%)"
-                className="farel-profile-card"
-              />
             </div>
           </div>
         </section>
@@ -400,7 +316,7 @@ export default function HomePage() {
         <section className="section-pad" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
           <FadeIn>
             <p className="text-xs tracking-[0.25em] uppercase mb-10"
-              style={{ ...gm, color: "#7d9bff" }}>
+              style={{ ...gm, color: "#6285fa" }}>
               What I Do
             </p>
           </FadeIn>
